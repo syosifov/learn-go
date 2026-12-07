@@ -1,6 +1,6 @@
 module github.com/syosifov/learn-go
 
-go 1.27
+go 1.26.10
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
