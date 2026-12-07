@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"net/http"
 
-	"main/utils" // Replace with your actual project path
+	"github.com/syosifov/learn-go/utils" // Replace with your actual project path
 
 	"github.com/gin-gonic/gin"
 )

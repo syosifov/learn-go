@@ -3,7 +3,7 @@ package controllers
 import (
 	"fmt"
 	"log"
-	tlg "main/telegram"
+	tlg "github.com/syosifov/learn-go/telegram"
 	"os"
 	"time"
 

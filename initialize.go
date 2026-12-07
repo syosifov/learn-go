@@ -5,8 +5,8 @@ import (
 	"log"
 	"os"
 
-	"main/database"
-	"main/routes"
+	"github.com/syosifov/learn-go/database"
+	"github.com/syosifov/learn-go/routes"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"

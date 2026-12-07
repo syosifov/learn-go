@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"main/controllers"
+	"github.com/syosifov/learn-go/controllers"
 
 	"github.com/gin-gonic/gin"
 )
