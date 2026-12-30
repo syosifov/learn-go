@@ -83,7 +83,7 @@ func SendMessage(c *gin.Context) {
 	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	emailParams := &resend.SendEmailRequest{
-		From:    "onboarding@resend.dev",
+		From:    "reminders@resend.dev",
 		To:      []string{params.Email},
 		Subject: "Hello World",
 		Html:    "<p>Congrats on sending your <strong>first email</strong>!</p>",
