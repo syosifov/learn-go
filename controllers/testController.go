@@ -3,9 +3,11 @@ package controllers
 import (
 	"fmt"
 	"log"
-	tlg "github.com/syosifov/learn-go/telegram"
 	"os"
 	"time"
+
+	"github.com/resend/resend-go/v4"
+	tlg "github.com/syosifov/learn-go/telegram"
 
 	"github.com/gin-gonic/gin"
 )
@@ -67,4 +69,31 @@ func TSendMessage(c *gin.Context) {
 		time.Sleep(1 * time.Second)
 	}
 	c.JSON(200, gin.H{"status": "Message sent"})
+}
+
+func SendMessage(c *gin.Context) {
+	var params struct {
+		Email string `json:"email" form:"email" binding:"required,email"`
+	}
+	if err := c.ShouldBind(&params); err != nil {
+		c.JSON(400, gin.H{"error": "email is required"})
+		return
+	}
+
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
+
+	emailParams := &resend.SendEmailRequest{
+		From:    "onboarding@resend.dev",
+		To:      []string{params.Email},
+		Subject: "Hello World",
+		Html:    "<p>Congrats on sending your <strong>first email</strong>!</p>",
+	}
+
+	sent, err := client.Emails.Send(emailParams)
+	if err != nil {
+		log.Fatalf("failed to send email: %v", err)
+	}
+
+	log.Printf("email sent: %s", sent.Id)
+	c.JSON(200, gin.H{"status": "Email sent"})
 }

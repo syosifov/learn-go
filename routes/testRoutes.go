@@ -17,4 +17,6 @@ func RegisterTestRoutes(r *gin.Engine) {
 
 	g.POST("/message", controllers.TSendMessage)
 
+	g.POST("/send-message", controllers.SendMessage)
+
 }

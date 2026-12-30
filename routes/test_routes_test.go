@@ -3,6 +3,7 @@ package routes
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"encoding/json"
@@ -60,5 +61,17 @@ func TestHelloRoute(t *testing.T) {
 	}
 	if response["message"] != "Hello Gin!" {
 		t.Errorf("Expected message 'Hello Gin!', got %s", response["message"])
+	}
+}
+
+func TestSendMessageRequiresEmail(t *testing.T) {
+	router := setupRouter()
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/t/send-message", strings.NewReader(""))
+
+	router.ServeHTTP(w, req)
+
+	if w.Code != http.StatusBadRequest {
+		t.Errorf("Expected 400, got %d", w.Code)
 	}
 }

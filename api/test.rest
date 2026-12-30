@@ -31,3 +31,11 @@ Content-Type: application/json
   "text": "Hello, Dark Shark!",
   "first_name": "Miro"
 }
+
+###
+POST {{server}}/t/send-message
+Content-Type: application/json
+
+{
+  "email": "syosifov@gmail.com"
+}
